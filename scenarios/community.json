@@ -1,0 +1,15 @@
+{
+  "name": "Community Workshop",
+  "description": "Small shared workshop with 3 printers, 1 laser, active training program and cooperative rules.",
+  "market_price": 1.2,
+  "coop_bonus": 0.3,
+  "machines": [
+    { "id": "printer-1", "type":"3d_printer", "throughput_per_tick": 5, "op_cost_per_tick": 0.2, "color": 6704175 },
+    { "id": "printer-2", "type":"3d_printer", "throughput_per_tick": 4, "op_cost_per_tick": 0.2, "color": 6704175 },
+    { "id": "laser-1", "type":"laser", "throughput_per_tick": 6, "op_cost_per_tick": 0.3, "color": 16737792 }
+  ],
+  "people": [
+    { "id":"p1", "skill": { "design": 2, "machine": 3 }, "wage_per_tick": 0.5 },
+    { "id":"p2", "skill": { "design": 1, "machine": 2 }, "wage_per_tick": 0.4 }
+  ]
+}

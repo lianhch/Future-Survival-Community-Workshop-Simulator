@@ -1,0 +1,16 @@
+{
+  "name": "Distributed Individuals",
+  "description": "Many individuals each with a single low-throughput device; high variance and low coordination.",
+  "market_price": 1.1,
+  "coop_bonus": 0.0,
+  "machines": [
+    { "id": "ind-1", "type":"small_printer", "throughput_per_tick": 1, "op_cost_per_tick": 0.05, "color": 8421504 },
+    { "id": "ind-2", "type":"small_printer", "throughput_per_tick": 1, "op_cost_per_tick": 0.05, "color": 8421504 },
+    { "id": "ind-3", "type":"small_printer", "throughput_per_tick": 1, "op_cost_per_tick": 0.05, "color": 8421504 }
+  ],
+  "people": [
+    { "id":"a", "skill": { "design": 1, "machine": 1 }, "wage_per_tick": 0.1 },
+    { "id":"b", "skill": { "design": 1, "machine": 1 }, "wage_per_tick": 0.1 },
+    { "id":"c", "skill": { "design": 1, "machine": 1 }, "wage_per_tick": 0.1 }
+  ]
+}

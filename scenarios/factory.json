@@ -1,0 +1,13 @@
+{
+  "name": "Factory",
+  "description": "Centralized factory with high throughput machines but higher fixed costs and no cooperative bonus.",
+  "market_price": 1.0,
+  "coop_bonus": 0.0,
+  "machines": [
+    { "id": "line-1", "type":"industrial_line", "throughput_per_tick": 40, "op_cost_per_tick": 5, "color": 3329330 },
+    { "id": "line-2", "type":"industrial_line", "throughput_per_tick": 35, "op_cost_per_tick": 4.5, "color": 3329330 }
+  ],
+  "people": [
+    { "id":"ops1", "skill": { "design": 1, "machine": 4 }, "wage_per_tick": 2.0 }
+  ]
+}
