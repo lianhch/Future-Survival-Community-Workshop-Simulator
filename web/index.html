@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Future Survival — Community Workshop Simulator</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+    #ui { position: absolute; top: 10px; left: 10px; z-index: 10; background: rgba(255,255,255,0.9); padding: 12px; border-radius: 6px; }
+    #kpi { margin-top: 8px; }
+    canvas { display: block; }
+    button { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <h3>Future Survival: Community Workshop Simulator</h3>
+    <label for="scenario">Scenario:</label>
+    <select id="scenario">
+      <option value="scenarios/community.json">Community Workshop</option>
+      <option value="scenarios/factory.json">Factory</option>
+      <option value="scenarios/distributed.json">Distributed Individuals</option>
+    </select>
+    <div>
+      <button id="run">Run 1 Tick</button>
+      <button id="autorun">Toggle Auto Run</button>
+    </div>
+    <div id="kpi">
+      <strong>KPI</strong>
+      <div id="kpi-output">Load scenario and press Run</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.0/build/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
