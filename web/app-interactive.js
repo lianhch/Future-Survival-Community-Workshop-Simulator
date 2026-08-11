@@ -156,7 +156,7 @@ async function loadCurrentScenario() {
   } catch (error) {
     console.error('Failed to load scenario:', error);
     showLoading(false);
-    updateDialogue('❌ 加载失败。请检查网络连接。');
+    updateDialogue('❌ 加载失败。请检查网络连��。');
   }
 }
 
