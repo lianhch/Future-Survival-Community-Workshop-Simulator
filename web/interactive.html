@@ -25,7 +25,6 @@
       gap: 0;
     }
 
-    /* 左侧：角色对话区 */
     .left-panel {
       flex: 1;
       display: flex;
@@ -80,14 +79,8 @@
     }
 
     @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .dialogue-box .name {
@@ -98,7 +91,6 @@
       margin-bottom: 8px;
     }
 
-    /* 互动区 */
     .interaction-zone {
       display: flex;
       flex-direction: column;
@@ -169,7 +161,6 @@
       box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
     }
 
-    /* 右侧：3D 场景区 */
     .right-panel {
       flex: 1;
       background: #1a1a2e;
@@ -186,7 +177,6 @@
       display: block;
     }
 
-    /* 3D 场景上的 HUD */
     .hud {
       position: absolute;
       top: 20px;
@@ -217,28 +207,16 @@
       animation: pulse 2s ease-in-out infinite;
     }
 
-    .hud-line:nth-child(odd) {
-      animation-delay: 0s;
-    }
-
-    .hud-line:nth-child(even) {
-      animation-delay: 0.2s;
-    }
+    .hud-line:nth-child(odd) { animation-delay: 0s; }
+    .hud-line:nth-child(even) { animation-delay: 0.2s; }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.7; }
     }
 
-    .hud-label {
-      color: #0f0;
-      font-weight: bold;
-    }
-
-    .hud-value {
-      color: #0f0;
-      text-align: right;
-    }
+    .hud-label { color: #0f0; font-weight: bold; }
+    .hud-value { color: #0f0; text-align: right; }
 
     .hud-bar {
       height: 8px;
@@ -256,7 +234,6 @@
       transition: width 0.5s ease;
     }
 
-    /* 场景加载指示 */
     .loading-indicator {
       position: absolute;
       bottom: 20px;
@@ -271,9 +248,7 @@
       display: none;
     }
 
-    .loading-indicator.active {
-      display: block;
-    }
+    .loading-indicator.active { display: block; }
 
     .spinner {
       display: inline-block;
@@ -291,40 +266,19 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    /* 响应式 */
     @media (max-width: 1024px) {
-      .container {
-        flex-direction: column;
-      }
-
-      .left-panel {
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        min-height: 40vh;
-      }
-
-      .right-panel {
-        min-height: 60vh;
-      }
-
-      .button-group {
-        grid-template-columns: 1fr;
-      }
-
-      .hud {
-        font-size: 11px;
-        min-width: 200px;
-        padding: 15px;
-      }
+      .container { flex-direction: column; }
+      .left-panel { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); min-height: 40vh; }
+      .right-panel { min-height: 60vh; }
+      .button-group { grid-template-columns: 1fr; }
+      .hud { font-size: 11px; min-width: 200px; padding: 15px; }
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- 左侧：角色对话 -->
     <div class="left-panel">
       <div class="character-zone">
         <div class="character">🏭</div>
@@ -343,65 +297,37 @@
             <option value="distributed">🌐 分布式个体（各自为政）</option>
           </select>
         </div>
-
         <div class="button-group">
           <button id="btn-load" class="secondary">📂 加载场景</button>
           <button id="btn-reset" class="secondary">🔄 重置</button>
         </div>
-
         <div class="button-group">
           <button id="btn-tick">▶️ 运行1步</button>
           <button id="btn-auto">⏯️ 自动运行</button>
         </div>
-
         <div class="button-group">
           <button id="btn-pause" class="secondary hidden">⏸ 暂停</button>
           <button id="btn-export">📊 导出数据</button>
         </div>
-
         <div style="background: #f0f4ff; padding: 15px; border-radius: 8px; margin-top: 10px;">
-          <div style="font-size: 12px; color: #666; margin-bottom: 10px;">💡 提示：比较三种模式，看哪种最具韧性和可持续性。</div>
+          <div style="font-size: 12px; color: #666;">💡 提示：比较三种模式，看哪种最具韧性和可持续性。</div>
         </div>
       </div>
     </div>
 
-    <!-- 右侧：3D 场景 -->
     <div class="right-panel">
       <div id="canvas-container"></div>
       <div class="hud hidden" id="hud">
         <div class="hud-title">📡 实时监控系统</div>
-        <div class="hud-line">
-          <span class="hud-label">运行步数:</span>
-          <span class="hud-value" id="hud-tick">0</span>
-        </div>
-        <div class="hud-line">
-          <span class="hud-label">总产量:</span>
-          <span class="hud-value" id="hud-produced">0 单位</span>
-        </div>
-        <div class="hud-line">
-          <span class="hud-label">总收入:</span>
-          <span class="hud-value" id="hud-revenue">$0.00</span>
-        </div>
-        <div class="hud-line">
-          <span class="hud-label">总成本:</span>
-          <span class="hud-value" id="hud-cost">$0.00</span>
-        </div>
-        <div class="hud-line">
-          <span class="hud-label">净利润:</span>
-          <span class="hud-value" id="hud-profit">$0.00</span>
-        </div>
-        <div class="hud-line">
-          <span class="hud-label">合作奖励:</span>
-          <span class="hud-value" id="hud-bonus">$0.00</span>
-        </div>
+        <div class="hud-line"><span class="hud-label">运行步数:</span><span class="hud-value" id="hud-tick">0</span></div>
+        <div class="hud-line"><span class="hud-label">总产量:</span><span class="hud-value" id="hud-produced">0 单位</span></div>
+        <div class="hud-line"><span class="hud-label">总收入:</span><span class="hud-value" id="hud-revenue">$0.00</span></div>
+        <div class="hud-line"><span class="hud-label">总成本:</span><span class="hud-value" id="hud-cost">$0.00</span></div>
+        <div class="hud-line"><span class="hud-label">净利润:</span><span class="hud-value" id="hud-profit">$0.00</span></div>
+        <div class="hud-line"><span class="hud-label">合作奖励:</span><span class="hud-value" id="hud-bonus">$0.00</span></div>
         <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #0f0;">
-          <div class="hud-line">
-            <span class="hud-label">效率:</span>
-            <span class="hud-value" id="hud-efficiency">0%</span>
-          </div>
-          <div class="hud-bar">
-            <div class="hud-bar-fill" id="hud-bar-efficiency"></div>
-          </div>
+          <div class="hud-line"><span class="hud-label">效率:</span><span class="hud-value" id="hud-efficiency">0%</span></div>
+          <div class="hud-bar"><div class="hud-bar-fill" id="hud-bar-efficiency"></div></div>
         </div>
       </div>
       <div class="loading-indicator" id="loading-indicator">

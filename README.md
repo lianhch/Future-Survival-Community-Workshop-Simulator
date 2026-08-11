@@ -4,15 +4,15 @@ An open-source interactive simulator and demo to visualize and explore "communit
 
 This repository contains a web-based prototype (Three.js) and resources to help contributors build a richer simulator: scenarios, governance mechanics, economic models, and AI-assisted design.
 
-## 🎮 Try the Interactive Demo
+## 🎮 Try the Interactive Demo ⭐ NEW
 
-**NEW: Story-Driven Immersive Experience!**
+**Story-Driven Immersive Experience!**
 
 Open the interactive demo inspired by educational tools like Promi. Guided by Vera (the workshop manager), explore three production models in real-time with:
 - 🎯 Story-driven dialogue system
-- 🎨 Beautiful gradient UI with game-style HUD
+- 🎨 Beautiful gradient UI with game-style HUD  
 - 📊 Real-time KPI monitoring
-- 🔄 Compare three scenarios side-by-side
+- 🔄 Compare three scenarios
 - 📥 CSV data export
 
 ### Quick Start
@@ -47,7 +47,7 @@ python -m http.server 8000
    git clone https://github.com/lianhch/Future-Survival-Community-Workshop-Simulator.git
    ```
 
-2. Serve the `web/` folder with a static server:
+2. Serve the `web/` folder:
    ```bash
    cd web
    python -m http.server 8000
@@ -62,7 +62,7 @@ python -m http.server 8000
 ## 📁 What is Included
 
 - **`web/`** — Web-based prototype
-  - `interactive.html` — **Story-driven interactive demo** ⭐ NEW
+  - `interactive.html` — Story-driven interactive demo ⭐ NEW
   - `app-interactive.js` — Interactive simulation engine with Vera dialogue
   - `index.html` — Classic demo
   - `app.js` — Original simulation engine
@@ -75,7 +75,7 @@ python -m http.server 8000
 - **`docs/`** — Documentation
   - `INTERACTIVE_DEMO.md` — How to use the interactive version
   
-- **`CONTRIBUTING.md`** — How to contribute and ideas list
+- **`CONTRIBUTING.md`** — How to contribute
 - **`LICENSE`** — MIT License
 
 ---
@@ -83,12 +83,12 @@ python -m http.server 8000
 ## 🎓 Key Features
 
 ### Interactive Demo Highlights
-✅ **Vera's Guidance** — An NPC character who explains each production model  
-✅ **Real-Time KPI Monitoring** — Watch efficiency, profit, and cooperation bonuses  
+✅ **Vera's Guidance** — NPC character explains each production model  
+✅ **Real-Time KPI Monitoring** — Watch efficiency, profit, cooperation bonuses  
 ✅ **3D Visualization** — See machines and production in action  
-✅ **Data Export** — Download simulation results as CSV  
+✅ **Data Export** — Download results as CSV  
 ✅ **No Dependencies** — Pure HTML/CSS/JavaScript + Three.js (CDN)  
-✅ **Responsive Design** — Works on desktop, tablet, mobile  
+✅ **Responsive Design** — Desktop, tablet, mobile  
 
 ### Educational Applications
 - 💼 Economics & business model exploration
@@ -101,71 +101,32 @@ python -m http.server 8000
 ## 🛠️ Ways to Contribute
 
 ### Good First Issues
-- Add a new scenario (e.g., "urban-community.json")
+- Add new scenario types (e.g., "urban-community.json")
 - Improve KPI calculations (add energy, waste, resilience metrics)
 - Create 3D models and replace placeholder boxes
-- Build a CSV/PNG export feature
-- Add a first-time user tutorial overlay
+- Build CSV/PNG export feature
+- Add first-time user tutorial overlay
 - Implement machine scheduling UI
 - Add governance voting mechanics
-
-### Larger Projects
-- Expand simulation engine (resource flows, worker skills, repairs)
-- 3D assets and UI/UX polish (React + react-three-fiber version)
-- Integrate AI-assisted design (LLM-based guidance)
-- Create educational scenarios with real-world data
-- Multi-user comparison mode
-- VR version
 
 See **[CONTRIBUTING.md](CONTRIBUTING.md)** for detailed guidelines.
 
 ---
 
-## 📊 How It Works
+## 💡 How It Works
 
 ### Simulation Loop (Per Tick)
-```javascript
+```
 1. Calculate total production from all machines
 2. Calculate revenue = production × market_price
 3. Calculate costs = operating costs + wages
 4. Apply cooperation bonus (if applicable)
 5. Calculate profit = revenue - costs + bonus
-6. Update KPI display and charts
+6. Update KPI display
 ```
 
 ### Key Insight
-The **cooperation bonus** in the community model shows that collaborative approaches can outperform high-cost centralized production, especially when considering long-term resilience.
-
----
-
-## 🔮 Roadmap
-
-- [ ] Advanced 3D graphics and animations
-- [ ] Multi-player comparison mode (3 scenarios side-by-side)
-- [ ] Custom scenario builder
-- [ ] Machine learning for resource optimization
-- [ ] Mobile-first UI
-- [ ] Internationalization (多语言)
-- [ ] VR/AR experience
-
----
-
-## 💡 Use Cases
-
-1. **Educational** — Teach systems thinking and economic models
-2. **Policy** — Explore community resilience strategies
-3. **Exhibition** — Interactive art/science installations
-4. **Research** — Validate production models with real data
-5. **Community Planning** — Help local organizers design workshops
-
----
-
-## 🤝 Community & Communication
-
-- **GitHub Issues** — Report bugs and suggest features
-- **Discussions** — Ask questions and share ideas
-- **Pull Requests** — Submit improvements
-- **Email** — lianhch [at] github.com
+The **cooperation bonus** in the community model shows that collaborative approaches can outperform high-cost centralized production, especially for long-term resilience.
 
 ---
 
@@ -175,15 +136,5 @@ MIT License — See [LICENSE](LICENSE) for details.
 
 ---
 
-## 🙏 Acknowledgments
-
-Inspired by:
-- Promi (prompts.chat) — Story-driven educational experiences
-- Open-source simulator communities
-- Community workshop practitioners and researchers
-
----
-
 **Project Name:** Future Survival: Community Workshop Simulator  
-**Created:** 2026  
-**Status:** Active Development
+**Created:** 2026 | **Status:** Active Development ✨
