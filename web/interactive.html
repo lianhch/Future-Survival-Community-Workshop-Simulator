@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>未来生存 - 社区工坊模拟器 | 互动版</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      overflow: hidden;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+      gap: 0;
+    }
+
+    /* 左侧：角色对话区 */
+    .left-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 30px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+      overflow-y: auto;
+    }
+
+    .character-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      min-height: 300px;
+      justify-content: center;
+    }
+
+    .character {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .dialogue-box {
+      background: #f8f9ff;
+      border: 2px solid #667eea;
+      border-radius: 15px;
+      padding: 20px;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dialogue-box .name {
+      font-weight: bold;
+      color: #667eea;
+      display: block;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    /* 互动区 */
+    .interaction-zone {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.secondary {
+      background: #e0e7ff;
+      color: #667eea;
+    }
+
+    button.secondary:hover {
+      background: #c7d2fe;
+    }
+
+    .select-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    select {
+      padding: 12px 15px;
+      border: 2px solid #667eea;
+      border-radius: 8px;
+      font-size: 14px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    select:hover {
+      border-color: #764ba2;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #764ba2;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    /* 右侧：3D 场景区 */
+    .right-panel {
+      flex: 1;
+      background: #1a1a2e;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    /* 3D 场景上的 HUD */
+    .hud {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #0f0;
+      padding: 20px;
+      border-radius: 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      min-width: 280px;
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+      border: 2px solid #0f0;
+    }
+
+    .hud-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #0f0;
+      padding-bottom: 8px;
+    }
+
+    .hud-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 5px 0;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .hud-line:nth-child(odd) {
+      animation-delay: 0s;
+    }
+
+    .hud-line:nth-child(even) {
+      animation-delay: 0.2s;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .hud-label {
+      color: #0f0;
+      font-weight: bold;
+    }
+
+    .hud-value {
+      color: #0f0;
+      text-align: right;
+    }
+
+    .hud-bar {
+      height: 8px;
+      background: #333;
+      border: 1px solid #0f0;
+      margin: 5px 0;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .hud-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0f0, #0ff);
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    /* 场景加载指示 */
+    .loading-indicator {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #0f0;
+      padding: 15px 20px;
+      border-radius: 8px;
+      border: 2px solid #0f0;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      display: none;
+    }
+
+    .loading-indicator.active {
+      display: block;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #0f0;
+      border-radius: 50%;
+      margin-right: 8px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.7); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* 响应式 */
+    @media (max-width: 1024px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .left-panel {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        min-height: 40vh;
+      }
+
+      .right-panel {
+        min-height: 60vh;
+      }
+
+      .button-group {
+        grid-template-columns: 1fr;
+      }
+
+      .hud {
+        font-size: 11px;
+        min-width: 200px;
+        padding: 15px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 左侧：角色对话 -->
+    <div class="left-panel">
+      <div class="character-zone">
+        <div class="character">🏭</div>
+        <div class="dialogue-box">
+          <span class="name">Vera - 工坊管理员</span>
+          <div id="dialogue-text">欢迎来到未来生存社区工坊！我是 Vera。让我们一起探索如何构建一个充满韧性的社区。</div>
+        </div>
+      </div>
+
+      <div class="interaction-zone">
+        <div class="select-group">
+          <label style="font-weight: bold; color: #667eea;">选择场景：</label>
+          <select id="scenario-select">
+            <option value="community">🏘️ 社区工坊（合作共享）</option>
+            <option value="factory">🏭 工厂（集中生产）</option>
+            <option value="distributed">🌐 分布式个体（各自为政）</option>
+          </select>
+        </div>
+
+        <div class="button-group">
+          <button id="btn-load" class="secondary">📂 加载场景</button>
+          <button id="btn-reset" class="secondary">🔄 重置</button>
+        </div>
+
+        <div class="button-group">
+          <button id="btn-tick">▶️ 运行1步</button>
+          <button id="btn-auto">⏯️ 自动运行</button>
+        </div>
+
+        <div class="button-group">
+          <button id="btn-pause" class="secondary hidden">⏸ 暂停</button>
+          <button id="btn-export">📊 导出数据</button>
+        </div>
+
+        <div style="background: #f0f4ff; padding: 15px; border-radius: 8px; margin-top: 10px;">
+          <div style="font-size: 12px; color: #666; margin-bottom: 10px;">💡 提示：比较三种模式，看哪种最具韧性和可持续性。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧：3D 场景 -->
+    <div class="right-panel">
+      <div id="canvas-container"></div>
+      <div class="hud hidden" id="hud">
+        <div class="hud-title">📡 实时监控系统</div>
+        <div class="hud-line">
+          <span class="hud-label">运行步数:</span>
+          <span class="hud-value" id="hud-tick">0</span>
+        </div>
+        <div class="hud-line">
+          <span class="hud-label">总产量:</span>
+          <span class="hud-value" id="hud-produced">0 单位</span>
+        </div>
+        <div class="hud-line">
+          <span class="hud-label">总收入:</span>
+          <span class="hud-value" id="hud-revenue">$0.00</span>
+        </div>
+        <div class="hud-line">
+          <span class="hud-label">总成本:</span>
+          <span class="hud-value" id="hud-cost">$0.00</span>
+        </div>
+        <div class="hud-line">
+          <span class="hud-label">净利润:</span>
+          <span class="hud-value" id="hud-profit">$0.00</span>
+        </div>
+        <div class="hud-line">
+          <span class="hud-label">合作奖励:</span>
+          <span class="hud-value" id="hud-bonus">$0.00</span>
+        </div>
+        <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #0f0;">
+          <div class="hud-line">
+            <span class="hud-label">效率:</span>
+            <span class="hud-value" id="hud-efficiency">0%</span>
+          </div>
+          <div class="hud-bar">
+            <div class="hud-bar-fill" id="hud-bar-efficiency"></div>
+          </div>
+        </div>
+      </div>
+      <div class="loading-indicator" id="loading-indicator">
+        <span class="spinner"></span>
+        <span id="loading-text">加载场景中...</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.0/build/three.min.js"></script>
+  <script src="app-interactive.js"></script>
+</body>
+</html>
